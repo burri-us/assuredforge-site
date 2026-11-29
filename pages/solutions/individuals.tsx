@@ -12,9 +12,9 @@ import { LearnerLine, LearnerRoutes, ROUTES_SHOWN } from "../../components/Learn
 // "[RAM: CONFIRM AT W8]" shows and blocks a publish build.
 export default function Individuals() {
   return (
-    <Layout title="Individuals and small teams | AssuredForge" description="The desktop edition for individuals and small teams, available to design partners.">
+    <Layout title="Individuals and small teams | AssuredForge" description="The desktop edition for individuals and small teams is being evaluated with invited design partners.">
       <Title lead={POSITION.desktop}>Individuals and small teams</Title>
-      <p className="mt-4"><Status kind="partners" /> The desktop edition is available to design partners.{/* CL-51 */}</p>
+      <p className="mt-4"><Status kind="partners" /> The desktop edition is being evaluated with invited design partners.{/* CL-51 */}</p>
       <p className="mt-4 max-w-3xl text-muted">{POSITION.hosted}{/* CL-51 */}</p>
       <Section title="Who the program is for">
         {/* CL-52 (age line as in the interim agreement §2, DEC-462) */}

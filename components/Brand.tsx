@@ -11,7 +11,7 @@ import { WORDING } from "./BrandNames";
 import type { StatusKind } from "./Blocks";
 
 const TODAY_DESCRIPTION =
-  "Governed software delivery with traceability, release approvals signed by named people and a tamper-evident audit chain. For individuals and small teams today; a hosted edition for organizations is planned.";
+  "Governed software delivery with traceability, release approvals signed by named people and a tamper-evident audit chain. Desktop evaluation is by invitation; a hosted edition for organizations is planned.";
 
 // Share image and its alt text (assessor finding 2026-11-25: today's carry CL-01 "Build anywhere ..."). The new image rests on
 // CL-74 and CL-76 and is copied into public/ under the same condition (scripts/held-assets.mjs).

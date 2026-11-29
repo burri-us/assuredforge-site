@@ -8,14 +8,14 @@ import { Bullets, ShotSlot, Status } from "../components/Blocks";
 // DRAFT COPY. Desktop requirements come from DEC-430 (8) and DEC-432 (4), claims register CL-54 (DEC-439 P-4; RAM from W8). Edition status: CL-20 (desktop-only evaluation, DEC-439 P-6), CL-35.
 export default function Deployment() {
   return (
-    <Layout title="Editions and deployment | AssuredForge" description="The desktop edition is available to design partners for evaluation; system requirements and the install path in outline. The hosted edition is planned.">
+    <Layout title="Editions and deployment | AssuredForge" description="The desktop evaluation is by invitation. See the system requirements and installation overview. The hosted edition is planned.">
       <Title lead="AssuredForge governs the delivery lifecycle (the steps from a requirement to a release: delivery, checks, approval and push), not the place your software runs. Deployment recording against the approved Release is coming next, starting with the hosted edition. The desktop edition doesn't record deployments today.">
         Editions and deployment
       </Title>
 
       <Section title="Desktop edition">
         {/* CLAIM-UNVERIFIED: availability for the design-partner evaluation (DEC-430). CL-35 (revised, DEC-469). */}
-        <p><Status kind="partners" /> Available today for the design-partner evaluation. It runs on one workstation. One product, two editions: the desktop edition and the hosted edition (planned).</p>
+        <p><Status kind="partners" /> The desktop edition is being evaluated with invited design partners. It runs on one workstation. One product, two editions: the desktop edition and the hosted edition (planned).</p>
         <p>{POSITION.desktop} {POSITION.hosted}{/* CL-51 */}</p>
         <p>One Windows user per PC for this release. Your records are stored on your own PC, under your control. AssuredForge connects only to the services you set up: {AI.available ? "the model provider of the key you entered and, if you add them, " : "if you add them, "}your own git remote (the online copy of your code repository that you choose to connect), connectors (integrations to outside systems such as Jira or Azure DevOps) and sign-in provider. Tierra receives your installation id (a code that identifies your AssuredForge installation; it does not contain your records) when you ask for a license, and prompts or project content only in what you choose to send us: a support bundle (a short set of details you choose to send us when you ask for help), or feedback with files you attach.{/* CL-53 (DEC-446; feedback wording DEC-459) */}</p>
         {AI.modelPath && <p>{AI.modelPath}{/* CL-48; DEC-439 O-5: Editions and deployment is a technical page, so the provider may be named here */}</p>}

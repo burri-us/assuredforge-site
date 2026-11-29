@@ -49,7 +49,7 @@ const QA: { q: string; a: ReactNode }[] = [
   },
   {
     q: "How do I become a design partner?",
-    a: <>Email us; see the <Link href="/design-partners/">program page</Link>. Applications are open; the first cohort begins once participants have been selected.{/* CL-23, CL-27 */}</>,
+    a: <>Email us; see the <Link href="/design-partners/">program page</Link>. Participation is by invitation. You can contact us to express interest.{/* CL-23, CL-27 */}</>,
   },
 ];
 

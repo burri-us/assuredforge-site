@@ -36,7 +36,7 @@ const STEPS = [
 const TILES = [
   { title: "Govern", Icon: GateIcon, href: "/product/governance/", status: "Desktop evaluation", text: "The approvals the governance requires, signed by named people whose roles are granted for the whole Tenant (your organization's account), a Workspace or a Portfolio, and release governance enforced by the platform, not by convention." }, // CL-04, CL-05, CL-13; no "Gates" on the site (assessor, sweep item 1)
   { title: "Trace", Icon: ThreadIcon, href: "/product/traceability/", status: "Desktop evaluation", text: "One connected record from requirement to Release, approval and push, and back." }, // CL-03
-  { title: "Evidence", Icon: ShieldCheckIcon, href: "/product/audit/", status: "Desktop evaluation", text: "Every governed action in a tamper-evident audit chain (a record whose entries cannot be updated or deleted by any role) that you can verify and export." }, // CL-06, CL-07
+  { title: "Evidence", Icon: ShieldCheckIcon, href: "/product/audit/", status: "Desktop evaluation", text: "Governed actions are recorded in a tamper-evident audit chain you can verify. Records can be removed through an approved erasure of your organization’s data." }, // CL-06, CL-07
   { title: "Build", Icon: CheckIcon, href: "/product/ai-assisted-delivery/", status: AI.deliverStatus, text: AI.deliverTile }, // CL-19, CL-40R, CL-49 (on) / DEC-439 O-4 (hold)
 ];
 

@@ -12,7 +12,7 @@ export default function Security() {
       </Title>
       <Section title="In the platform">
         <ul className="list-disc space-y-2 pl-6">
-          <li>Signed approvals and a tamper-evident audit chain (a record of every governed action, whose entries cannot be updated or deleted by any role) you can verify.</li>
+          <li>Signed approvals and a tamper-evident audit chain (a record of every governed action, whose entries cannot be updated or deleted by any role except in an approved erasure of your organization’s data) you can verify.</li>
           <li>Roles are granted for the whole Tenant (your organization&apos;s account), a Workspace (a separate space inside it, for example for one client) or a Portfolio (a long-lived product line or initiative), and enforced by the platform; a revoked role is refused at once.</li>{/* CL-13 */}
           <li>Two-step verification that an organization can require for all its members.</li>
           <li>Each Tenant&apos;s (organization account&apos;s) data is kept separate from every other Tenant&apos;s.</li>

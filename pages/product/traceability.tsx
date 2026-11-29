@@ -14,7 +14,7 @@ export default function Traceability() {
         <Bullets items={[
           "Deployment recording against the approved Release is coming next, starting with the hosted edition. The desktop edition doesn't record deployments today.", // CL-11
           "Integration runs in an isolated suite runner, and the integration's tree is what the approval is checked against. (Integration combines the delivered changes; the suite runner is a disposable place used only for that test run; the tree is the combined code that was tested.)", // CL-36 verbatim, plain explanation alongside (assessor, sweep item 6)
-          "Records cannot be updated or deleted by any role: a change is a new version.", // CL-34
+          "A change creates a new version. Records cannot be updated or deleted by any role except in an approved erasure of your organization’s data.", // CL-34
         ]} />
       </Section>
       <ShotSlot title="The Digital Thread for one Release" />

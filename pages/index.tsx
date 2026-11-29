@@ -1,223 +1,40 @@
 import Link from "next/link";
-import { Layout, Section } from "../components/Layout";
+import { Layout } from "../components/Layout";
 import { AI } from "../components/AiWording";
-import { FlowDiagram } from "../components/FlowDiagram";
-import { POSITION } from "../components/Positioning";
-import { BRAND, PILLAR_GROUPS, PILLARS_HELD, PILLARS_ON, pillarKind, pillarShown } from "../components/Brand";
-import { NAMES } from "../components/BrandNames";
-import { LearnerLine } from "../components/Learning";
-import { primary, secondary, Status, VideoSlot } from "../components/Blocks";
-import { CheckIcon, GateIcon, ShieldCheckIcon, ThreadIcon } from "../components/Icons";
 
-// DRAFT COPY (W11, DEC-433). Every claim carries the claims-register (0.3) entry it rests on, or CLAIM-UNVERIFIED.
-// AI wording comes from components/AiWording.tsx (WS-01 switch; held by default).
-
-// Proof strip: facts only, no logos, counts or certifications.
-const PROOF = [
-  "Release approvals signed by named people", // CL-05
-  "Tamper-evident audit chain you can verify and export", // CL-06, CL-07 (explained in the Evidence tile)
-  "Desktop edition runs on your own PC", // CL-53 (Being validated)
-  AI.proof4, // WR-01: behind the AI switch. On: CL-47. Off: CL-16 (the off wording is DEC-439 O-4).
+const lifecycle = ["Product intent", "Requirements", "Architecture", "Engineering", "Independent evaluation", "Release & assurance"];
+const cards = [
+  {n:"01",title:"More capacity for valuable software",body:"Product ambitions and customer needs can outgrow the specialist delivery capacity an organisation can staff."},
+  {n:"02",title:"Operate the platform yourself",body:"Customer Product Owners and authorities retain product ownership, priorities, acceptance and accountability."},
+  {n:"03",title:"Govern execution, not just tasks",body:"The product direction connects lifecycle work, policy, validation and evidence rather than stopping at code generation."}
 ];
-
-// WR-04: four plain steps. The first two follow the AI switch (components/AiWording.tsx).
-const STEPS = [
-  { ...AI.how[0], shot: "A Feature with its linked Requirement and Deliveries" }, // CL-03; AI branch CLAIM-UNVERIFIED
-  { ...AI.how[1], shot: "A Release with its Deliveries and test results" }, // CL-36 (isolated integration)
-  { t: "You approve", d: "A named person with the required role approves, and the approval is signed and recorded.", shot: "The approval record with a signature" }, // CL-05
-  {
-    t: "You can show it",
-    d: "The push is recorded against the approved Release (a deployable package of one or more Features), and your records can be exported and verified offline. Deployment recording against the approved Release is coming next, starting with the hosted edition. The desktop edition doesn't record deployments today.",
-    shot: "The Release record and the evidence export",
-  }, // CL-07, CL-11
-];
-
-// Today's tiles: shown until the pillar section (components/Brand.tsx PILLARS_ON) replaces them.
-const TILES = [
-  { title: "Govern", Icon: GateIcon, href: "/product/governance/", status: "Available today", text: "The approvals the governance requires, signed by named people whose roles are granted for the whole Tenant (your organization's account), a Workspace or a Portfolio, and release governance enforced by the platform, not by convention." }, // CL-04, CL-05, CL-13; no "Gates" on the site (assessor, sweep item 1)
-  { title: "Trace", Icon: ThreadIcon, href: "/product/traceability/", status: "Available today", text: "One connected record from requirement to Release, approval and push, and back." }, // CL-03
-  { title: "Evidence", Icon: ShieldCheckIcon, href: "/product/audit/", status: "Available today", text: "Every governed action in a tamper-evident audit chain (a record whose entries cannot be updated or deleted by any role) that you can verify and export." }, // CL-06, CL-07
-  { title: "Build", Icon: CheckIcon, href: "/product/ai-assisted-delivery/", status: AI.deliverStatus, text: AI.deliverTile }, // CL-19, CL-40R, CL-49 (on) / DEC-439 O-4 (hold)
-];
-
-export default function Home() {
-  return (
-    <Layout
-      title="AssuredForge: Software delivery governance platform"
-      description={BRAND.oneLiner}
-    >
-      <div className="grid items-center gap-10 pb-12 sm:pt-8 lg:grid-cols-2">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-accent">
-            {AI.tag}
-            <span aria-hidden="true" className="mt-2 block h-[3px] w-10 bg-gold" />
-          </p>
-          <h1 className="mt-5 sm:text-display-xl">{BRAND.heroTitle}</h1>
-          {BRAND.heroLead ? <p className="mt-6 max-w-2xl text-xl leading-relaxed text-ink">{BRAND.heroLead}</p> : null}
-          <p className={`${BRAND.heroLead ? "mt-4" : "mt-6"} max-w-2xl text-lg leading-relaxed text-ink`}>{AI.heroLead}</p>
-          {BRAND.heroHeld ? <p className="mt-2 text-sm text-muted">{BRAND.heroHeld}</p> : null}
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/design-partners/" className={primary}>Become a design partner</Link>
-            <Link href="/demo/" className={secondary}>Watch the demo</Link>
-          </div>
-          <p className="mt-3 text-sm text-muted">
-            <a href="mailto:info@assuredforge.com">info@assuredforge.com</a>. We reply personally.
-          </p>
-        </div>
-        <FlowDiagram />
-      </div>
-
-      {/* Design system exception E-6: this four-item list goes to four columns at 768 px (md), not at breakpoint-stack (720 px);
-          it is a list, not side-by-side panels, and four columns fit only from 768 px. scripts/check-tokens.mjs allows it here only. */}
-      <ul className="grid grid-cols-1 gap-x-6 gap-y-4 border-y border-rule py-6 text-sm text-ink min-[420px]:grid-cols-2 md:grid-cols-4">
-        {PROOF.map((s) => (
-          <li key={s} className="flex items-start gap-2">
-            <CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
-            <span>{s}</span>
-          </li>
-        ))}
-      </ul>
-
-      {PILLARS_ON ? (
-      <Section title="Plan, build, decide, record">
-        {/* Six pillars (DEC-637; plan §7 (5), (6)): governance as fact; the others with their claims-register state. */}
-        {PILLARS_HELD ? <p className="text-sm text-muted">{PILLARS_HELD}</p> : null}
-        {AI.available ? (
-        <div className="grid gap-8 stack:grid-cols-2 lg:grid-cols-4">
-          {PILLAR_GROUPS.map((g) => (
-            <div key={g.step}>
-              <h3 className="text-heading-3">
-                {g.step}
-                <span aria-hidden="true" className="mt-2 block h-[3px] w-8 bg-gold" />
-              </h3>
-              <ul className="mt-4 space-y-6">
-                {g.pillars.filter(pillarShown).map((p) => (
-                  <li key={p.name}>
-                    <p className="font-semibold text-ink">{p.name}</p>
-                    <p className="mt-1"><Status kind={pillarKind(p)} /></p>
-                    {p.text ? <p className="mt-2 text-body-sm">{p.text}</p> : null}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-        ) : (
-          <>
-            {/* AI switch off: only "Available today" pillars as full cards (owner, pre-review tweak 1); the others in one compact line
-                with their state labels, so no card appears without a sentence (WR-01 hides CL-81, CL-83, CL-84 while the switch is off). */}
-            {/* Layout (owner, pre-review change 2): the Governance card and the state lines side by side from desktop width (lg),
-                stacked on phones, so the row never shows a lone card. */}
-            <div className="grid items-start gap-8 lg:grid-cols-2">
-              <ul>
-                {PILLAR_GROUPS.flatMap((g) => g.pillars.filter((p) => pillarShown(p) && pillarKind(p) === "today").map((p) => (
-                  <li key={p.name} className="card border-t-[3px] border-t-gold">
-                    <p className="text-label uppercase tracking-wide text-muted">{g.step}</p>
-                    <p className="mt-1 font-semibold text-ink">{p.name}</p>
-                    <p className="mt-1"><Status kind={pillarKind(p)} /></p>
-                    <p className="mt-2 text-body-sm">{p.text}</p>
-                  </li>
-                )))}
-              </ul>
-              <ul className="space-y-4 text-body-sm">
-                {(["validated", "planned"] as const).map((s) => {
-                  const names = PILLAR_GROUPS.flatMap((g) => g.pillars).filter((p) => pillarShown(p) && pillarKind(p) === s).map((p) => p.name);
-                  return names.length ? (
-                    <li key={s}>
-                      <Status kind={s} />
-                      <p className="mt-2">{names.join(", ")}</p>
-                    </li>
-                  ) : null;
-                })}
-              </ul>
-            </div>
-          </>
-        )}
-        {/* The "Read more" links of the former Govern / Trace / Prove / Build tiles (owner, pre-review change 1: one set of pillars). */}
-        <p className="mt-8 text-body-sm">
-          Read more: <Link href="/product/governance/">Governance and approvals</Link>, <Link href="/product/traceability/">Traceability</Link>,{" "}
-          <Link href="/product/audit/">Audit and evidence</Link> and <Link href="/product/ai-assisted-delivery/">{NAMES.deliveryPage}</Link>.
-        </p>
-      </Section>
-      ) : null}
-
-      <Section title="Who approved what, and why?">
-        {/* CL-03, CL-05, CL-06. The AI sentence follows the WS-01 switch. */}
-        <p className="max-w-[70ch]">
-          AssuredForge records it: every requirement, approval and release is
-          traceable and attributable to a named person, whether you are on your own or in a team.
-        </p>
-      </Section>
-
-      <Section title="How it works">
-        <ol className="mt-4 grid gap-8 stack:grid-cols-2">
-          {STEPS.map((s, i) => (
-            <li key={s.t}>
-              <p className="text-sm font-semibold uppercase tracking-wide text-accent">Step {i + 1}</p>
-              <h3 className="text-ink">{s.t}</h3>
-              <p className="mb-3 mt-1">{s.d}</p>
-              <VideoSlot kind="loop" title={s.shot} />
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      {PILLARS_ON ? null : (
-        <div className="mt-12 grid gap-6 stack:grid-cols-2 lg:grid-cols-4">
-          {TILES.map(({ title, Icon, text, href, status }) => (
-            <div key={title} className="card border-t-[3px] border-t-gold">
-              <Icon className="h-8 w-8 text-accent" />
-              <h2 className="mt-4 text-heading-3 text-ink">{title}</h2>
-              <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-ink">{status}</p>
-              <p className="mt-2 text-muted">{text}</p>
-              <p className="mt-3"><Link href={href}>Read more<span className="sr-only"> about {title}</span></Link></p>
-            </div>
-          ))}
-        </div>
-      )}
-
-      <Section title="People decide">
-        {/* CL-04, CL-16 */}
-        <p className="max-w-[70ch]">
-          Only named people approve: automation never does. AssuredForge is fully usable without third-party connectors.
-        </p>
-        <p className="max-w-[70ch]">{AI.homeBlock}</p>
-      </Section>
-
-      <Section title={AI.dataModel}>
-        {/* CL-53 (Being validated until W8), CL-47, CL-49. */}
-        <p className="max-w-[70ch]">
-          In the desktop edition your records are stored on your own PC, under your control.{" "}
-          {AI.dataModelSentence}
-          AssuredForge connects only to the services you set up: {AI.available ? "the model provider of the key you entered and, if you add them, " : "if you add them, "}your own git remote (the online copy of your code repository that you choose to connect), connectors (integrations to outside systems such as Jira or Azure DevOps) and sign-in provider. Tierra receives your installation id (a code that identifies your AssuredForge installation; it does not contain your records) when you ask for a license, and prompts or project content only in what you choose to send us: a support bundle (a short set of details you choose to send us when you ask for help), or feedback with files you attach. This is being validated.
-        </p>
-        <p><Link href="/deployment/">Editions and system requirements</Link></p>
-      </Section>
-
-      <Section title="Who it is for">
-        {/* CL-51 (DEC-439 P-1, option B); CL-02 with both audiences named (O-1). Wording in components/Positioning.tsx. */}
-        <p className="max-w-[70ch]">{POSITION.desktop} {POSITION.desktopWho}</p>
-        <LearnerLine />
-        <p className="max-w-[70ch]">{POSITION.hosted}</p>
-        <p>More: <Link href="/solutions/individuals/">Individuals and small teams</Link>, <Link href="/deployment/">Editions and deployment</Link> and <Link href="/industries/">Industries</Link>.</p>
-      </Section>
-
-      <section className="mt-12 card border-l-4 border-l-gold sm:p-8">
-        <h2>Working with our first design partners</h2>
-        {/* CL-23, CL-27 (both audiences, DEC-439 O-1) */}
-        <p className="mt-3 max-w-[65ch] text-muted">
-          A small founding cohort (the first design partners admitted to the program), six months, no software license fee during the program: individuals and small teams on the desktop
-          edition, and organizations for the planned hosted edition. Applications open now.
-        </p>
-        <p className="mt-5"><Link href="/design-partners/" className={secondary}>Learn about the program</Link></p>
-      </section>
-
-      <Section title="Questions">
-        <p>Answers on the desktop edition, agents and models, data and the design partner program are on the <Link href="/faq/">FAQ</Link>.</p>
-      </Section>
-    </Layout>
-  );
+export default function Home(){
+ return <Layout title="AssuredForge | Governed software delivery operating system" description="AssuredForge is evolving toward a customer-operated software delivery operating system, with human governance and specialist AI execution under development.">
+ <section className="relative overflow-hidden rounded-2xl bg-[var(--color-bar)] px-6 py-14 text-[var(--color-bar-ink)] sm:px-10 lg:py-20">
+  <div className="grid items-center gap-12 lg:grid-cols-2">
+   <div>
+    <p className="text-sm font-semibold uppercase tracking-widest text-[var(--gold-dark)]">The future of governed delivery</p>
+    <h1 className="mt-5 text-[clamp(2.6rem,5vw,4.9rem)] leading-[1.08] tracking-tight text-[var(--color-bar-ink)]">Your vision.<br/><span className="text-[var(--gold-dark)]">Greater delivery capacity.</span></h1>
+    <p className="mt-6 max-w-xl text-lg leading-relaxed text-[var(--color-bar-ink)]">AssuredForge is evolving toward a software-delivery operating system that your organisation operates: human authorities set the direction while governed AI workflows perform delivery work within approved boundaries.</p>
+    <p className="mt-3 text-sm text-[var(--color-bar-ink)]">A product direction, not a claim that all lifecycle capabilities are available today.</p>
+    <div className="mt-9 flex flex-wrap gap-3"><Link className="btn btn-primary" href="/design-partners/">Explore design partnership</Link><Link className="btn btn-secondary" href="/operating-model/">Understand the model</Link></div>
+   </div>
+   <div className="rounded-xl border border-[var(--color-control-border)] bg-[var(--color-surface)] p-5 text-[var(--color-ink)] shadow-xl" role="img" aria-label="Conceptual operating model: customer product vision leads to governed AssuredForge lifecycle workflows and customer-owned software outcomes">
+    <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]">Conceptual delivery operating model</p>
+    <div className="mt-5 rounded-lg border border-[var(--color-rule)] p-4 text-center font-semibold">Your product vision <span className="block text-sm font-normal text-[var(--color-muted)]">Product Owner and human authorities</span></div>
+    <p className="my-3 text-center text-xl text-[var(--color-accent)]" aria-hidden="true">↓</p>
+    <div className="rounded-lg border-2 border-[var(--color-control-border)] bg-[var(--color-accent-soft)] p-4">
+     <p className="text-center font-semibold">AssuredForge</p>
+     <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">{lifecycle.map(x=><span key={x} className="rounded-md border border-[var(--color-rule)] bg-[var(--color-surface)] p-2 text-center text-xs">{x}</span>)}</div>
+    </div>
+    <p className="my-3 text-center text-xl text-[var(--color-accent)]" aria-hidden="true">↓</p>
+    <div className="rounded-lg border border-[var(--color-rule)] p-4 text-center font-semibold">Customer-owned, evaluated software outcome</div>
+   </div>
+  </div>
+ </section>
+ <section className="py-14 sm:py-20"><p className="text-sm font-semibold uppercase tracking-widest text-[var(--color-accent)]">Why it matters</p><h2 className="mt-3 max-w-3xl">Your software needs should not be limited by your team size.</h2><p className="mt-5 max-w-3xl text-lg text-[var(--color-muted)]">AF targets a capacity problem: valuable software work can remain undone because specialist teams are expensive to expand and difficult to coordinate. Its long-term answer is governed delivery capability, not an outsourced development team.</p><div className="mt-8 grid gap-4 md:grid-cols-3">{cards.map(c=><article key={c.n} className="card"><p className="text-sm font-semibold text-[var(--color-accent)]">{c.n}</p><h3 className="mt-4">{c.title}</h3><p className="mt-2 text-[var(--color-muted)]">{c.body}</p></article>)}</div></section>
+ <section className="rounded-2xl bg-[var(--color-accent-soft)] px-6 py-14 sm:px-10"><p className="text-sm font-semibold uppercase tracking-widest text-[var(--color-accent)]">A different operating model</p><h2 className="mt-4">Customer-operated. Human-governed. AI-powered as capabilities are validated.</h2><div className="mt-9 grid gap-6 md:grid-cols-2"><div className="card"><h3>Your organisation retains</h3><ul className="mt-4 list-disc space-y-2 pl-5"><li>Product vision and business priorities</li><li>Decision rights and governance policy</li><li>Technical and risk acceptance</li><li>Ownership of software and delivery results</li></ul></div><div className="card"><h3>AF is designed to provide</h3><ul className="mt-4 list-disc space-y-2 pl-5"><li>Structured product and requirements context</li><li>Specialist delivery workflows</li><li>Separate evaluation and quality evidence</li><li>Lifecycle coordination, intervention and auditability</li></ul></div></div><Link className="mt-8 inline-block font-semibold" href="/operating-model/">Explore the operating model →</Link></section>
+ <section className="py-14 sm:py-20"><p className="text-sm font-semibold uppercase tracking-widest text-[var(--color-accent)]">What is real and what comes next</p><h2 className="mt-3">Ambition with transparent maturity.</h2><p className="mt-5 max-w-3xl">The current AssuredForge offering has proven governance and traceability foundations. Agent-assisted delivery remains subject to the product&apos;s validation and availability controls. Our wider customer-operated delivery model is the direction we are building toward.</p><div className="mt-8 grid gap-4 md:grid-cols-3"><div className="card"><h3>Current foundations</h3><p className="mt-2">Signed human approvals, linked delivery records and verifiable audit evidence. Refer to the current product pages for exact supported scope.</p><Link href="/platform/">Current product details →</Link></div><div className="card"><h3>Being validated</h3><p className="mt-2">{AI.available?"The enabled model path is subject to specific edition, workflow and provider restrictions.":"Agent-assisted planning and delivery execution are being validated."}</p><Link href="/product/ai-assisted-delivery/">Delivery capability →</Link></div><div className="card"><h3>Product vision</h3><p className="mt-2">Broader AI-native delivery, self-service adoption, maintenance, continuous assurance and connected operating intelligence.</p><Link href="/future-direction/">Explore the future direction →</Link></div></div></section>
+ <section className="mb-12 rounded-2xl border border-[var(--color-rule)] p-8 sm:p-12"><h2>See the product, assess the direction.</h2><p className="mt-4 max-w-3xl">Review the live scope, explore the operating vision, and contact the team about the appropriate evaluation pathway. AssuredForge is a product of Tierra LLC.</p><div className="mt-7 flex flex-wrap gap-3"><Link href="/demo/" className="btn btn-primary">Explore the demo</Link><Link href="/trust/" className="btn btn-secondary">Review trust information</Link></div></section>
+ </Layout>;
 }
-
-// No client script: the page has no interactive features (page weight, A11Y-PERF-FINDINGS F-3).
-export const config = { unstable_runtimeJS: false };

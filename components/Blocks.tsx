@@ -12,7 +12,7 @@ export const secondary = "btn btn-secondary";
 // "supported": the Works with page's badge (owner decision 2026-11-21: Supported / Being validated / Planned).
 export type StatusKind = "today" | "planned" | "partners" | "validated" | "supported";
 export function Status({ kind }: { kind: StatusKind }) {
-  const label = kind === "today" ? "Available today" : kind === "partners" ? "Available to design partners" : kind === "validated" ? "Being validated" : kind === "supported" ? "Supported" : "Planned";
+  const label = kind === "today" ? "Available today" : kind === "partners" ? "By invitation" : kind === "validated" ? "Being validated" : kind === "supported" ? "Supported" : "Planned";
   return (
     <span className="inline-block rounded-sm border border-rule px-2 py-0.5 text-label uppercase tracking-wide text-ink">
       {label}

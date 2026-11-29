@@ -34,9 +34,9 @@ const STEPS = [
 
 // Today's tiles: shown until the pillar section (components/Brand.tsx PILLARS_ON) replaces them.
 const TILES = [
-  { title: "Govern", Icon: GateIcon, href: "/product/governance/", status: "Available today", text: "The approvals the governance requires, signed by named people whose roles are granted for the whole Tenant (your organization's account), a Workspace or a Portfolio, and release governance enforced by the platform, not by convention." }, // CL-04, CL-05, CL-13; no "Gates" on the site (assessor, sweep item 1)
-  { title: "Trace", Icon: ThreadIcon, href: "/product/traceability/", status: "Available today", text: "One connected record from requirement to Release, approval and push, and back." }, // CL-03
-  { title: "Evidence", Icon: ShieldCheckIcon, href: "/product/audit/", status: "Available today", text: "Every governed action in a tamper-evident audit chain (a record whose entries cannot be updated or deleted by any role) that you can verify and export." }, // CL-06, CL-07
+  { title: "Govern", Icon: GateIcon, href: "/product/governance/", status: "Desktop evaluation", text: "The approvals the governance requires, signed by named people whose roles are granted for the whole Tenant (your organization's account), a Workspace or a Portfolio, and release governance enforced by the platform, not by convention." }, // CL-04, CL-05, CL-13; no "Gates" on the site (assessor, sweep item 1)
+  { title: "Trace", Icon: ThreadIcon, href: "/product/traceability/", status: "Desktop evaluation", text: "One connected record from requirement to Release, approval and push, and back." }, // CL-03
+  { title: "Evidence", Icon: ShieldCheckIcon, href: "/product/audit/", status: "Desktop evaluation", text: "Every governed action in a tamper-evident audit chain (a record whose entries cannot be updated or deleted by any role) that you can verify and export." }, // CL-06, CL-07
   { title: "Build", Icon: CheckIcon, href: "/product/ai-assisted-delivery/", status: AI.deliverStatus, text: AI.deliverTile }, // CL-19, CL-40R, CL-49 (on) / DEC-439 O-4 (hold)
 ];
 
@@ -57,11 +57,11 @@ export default function Home() {
           <p className={`${BRAND.heroLead ? "mt-4" : "mt-6"} max-w-2xl text-lg leading-relaxed text-ink`}>{AI.heroLead}</p>
           {BRAND.heroHeld ? <p className="mt-2 text-sm text-muted">{BRAND.heroHeld}</p> : null}
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/design-partners/" className={primary}>Become a design partner</Link>
+            <Link href="/design-partners/" className={primary}>Design partner program</Link>
             <Link href="/demo/" className={secondary}>Watch the demo</Link>
           </div>
           <p className="mt-3 text-sm text-muted">
-            <a href="mailto:info@assuredforge.com">info@assuredforge.com</a>. We reply personally.
+            Desktop evaluation is by invitation. Questions? <a href="mailto:info@assuredforge.com">Email us</a>.
           </p>
         </div>
         <FlowDiagram />
@@ -207,7 +207,7 @@ export default function Home() {
         {/* CL-23, CL-27 (both audiences, DEC-439 O-1) */}
         <p className="mt-3 max-w-[65ch] text-muted">
           A small founding cohort (the first design partners admitted to the program), six months, no software license fee during the program: individuals and small teams on the desktop
-          edition, and organizations for the planned hosted edition. Applications open now.
+          edition, and organizations interested in the planned hosted edition. Contact us to express interest.
         </p>
         <p className="mt-5"><Link href="/design-partners/" className={secondary}>Learn about the program</Link></p>
       </section>

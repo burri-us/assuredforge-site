@@ -119,7 +119,7 @@ export function Layout({
                 page down instead of covering it. The button floats left so the Menu summary sits beside it; the list clears both. */}
             <div className="flow-root basis-full lg:hidden">
               <Link href="/design-partners/" className={`${headerButton} float-left mr-2 inline-flex`}>
-                Become a design partner
+                Design partner program
               </Link>
               <details>
                 <summary className="inline-flex min-h-11 cursor-pointer items-center rounded-md border border-control-border px-4 text-body font-semibold text-ink">
@@ -140,7 +140,7 @@ export function Layout({
             </div>
           </div>
           <Link href="/design-partners/" className={`${headerButton} hidden lg:inline-flex lg:shrink-0`}>
-            Become a design partner
+            Design partner program
           </Link>
           {/* Two rows from lg up (owner decision 2026-11-21 added Industries; nine items no longer fit beside the wordmark and the
               call to action): wordmark and call to action, then the menu across the full width. The call to action comes

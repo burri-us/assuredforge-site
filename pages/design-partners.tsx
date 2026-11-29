@@ -12,20 +12,20 @@ export default function DesignPartners() {
   return (
     <Layout
       title="Founding Design Partner Program | AssuredForge"
-      description="Join a small founding cohort (the first design partners admitted to the program), as an individual or small team on the desktop edition or as an organization for the planned hosted edition, shaping governed software delivery with AssuredForge."
+      description="Learn about AssuredForge’s invitation-only desktop evaluation and express interest in the planned hosted edition."
     >
-      <Title lead={`AssuredForge is looking for design partners for a small founding cohort (the first design partners admitted to the program). Work with us on deliveries of your own projects in the evaluation and help shape the platform around what you need. ${POSITION.desktop} ${POSITION.hosted}`}>
+      <Title lead={`AssuredForge works with a small group of invited design partners to evaluate governed software delivery and learn what their teams need. ${POSITION.desktop} ${POSITION.hosted}`}>
         Founding Design Partner Program
       </Title>
       {/* CL-27 (both audiences named, DEC-439 O-1) */}
       <p className="mt-4 font-semibold text-ink">
-        Applications open now. First cohort begins once participants have been selected.
+        Participation is by invitation. You can contact us to express interest.
       </p>
       <Section title="What founding partners get">
         {/* CL-23 (no license fee), CL-25 (early access, priority support, roadmap influence, working sessions). */}
         <ul className="list-disc space-y-2 pl-6">
           <li>No software license fee during the program.</li>
-          <li>Early access: the desktop edition now.</li>
+          <li>Desktop evaluation for invited participants.</li>
           <li>Direct influence on the roadmap: your priority use cases shape what we build next.</li>
           <li>Regular working sessions and priority support.</li>
         </ul>
@@ -33,7 +33,7 @@ export default function DesignPartners() {
       {/* WR-03, option B (DEC-436 W11 (1)): two tracks. Wording lives in components/Positioning.tsx; the owner confirms B later. */}
       <Section title="Two tracks">
         {/* CL-23 (six months); CL-51, CL-52 (DEC-439 P-1, P-2); organization track is a waitlist, planned (O-3). */}
-        <p>The program runs for six months with no software license fee. The individual and small-team track is open now on the desktop edition. The organization track is a waitlist, planned for the hosted edition.</p>
+        <p>The program runs for six months with no software license fee. The desktop track is for invited individuals and small teams. Organizations can express interest in the planned hosted edition.</p>
       </Section>
       {/* CL-24 (commitments for the organization track); individual track: CL-52 */}
       {[POSITION.trackIndividual, POSITION.trackOrganization].map((t: typeof POSITION.trackOrganization | typeof POSITION.trackIndividual) => (

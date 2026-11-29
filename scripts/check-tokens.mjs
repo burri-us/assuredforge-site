@@ -22,7 +22,7 @@ const rules = [
 ];
 // Design system exceptions (README section 1 register) allowed by exact file and text; each must occur exactly once.
 const LAYOUT_EXCEPTIONS = [
-  ["E-6", "pages/index.tsx", "min-[420px]:grid-cols-2 md:grid-cols-4"],
+  // E-6 retired: the previous four-item proof strip was removed in the redesigned homepage.
 ];
 const problems = [];
 for (const [id, file, text] of LAYOUT_EXCEPTIONS) {

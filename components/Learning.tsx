@@ -13,7 +13,8 @@ export const LEARNER_LINE = "Students and individual learners can use AssuredFor
 const ROUTES: { row: string; text: string }[] = [
   { row: "CL-90", text: "Run AssuredForge in your own student cloud: one deployment into your own Azure for Students account. Any Azure usage comes from your own credit, which you control." },
   { row: "CL-91", text: "Campus editions hosted by universities." },
-  // CL-92 is held pending reconciliation with the approved learner AI decisions.
+  // CL-92 (Planned): An invite-only learner pilot for adults (18+) on the hosted edition.
+  // Keep hidden until the Hosted, assessor and counsel conditions in the claims register pass.
 ];
 
 // Home "Who it is for" and the Individuals page lead: the learner audience line (CL-89).
@@ -45,7 +46,7 @@ export function LearnerRoutes() {
 export function Licenses() {
   const parts = [
     claimShown("CL-93", COMMITMENT) && (
-      <p key="CL-93" className="max-w-[70ch]">{heldNote(["CL-93"], COMMITMENT)} Every edition needs a license, free editions included. A free license is time-limited, bound to your installation or account and tied to a registered, verified contact.</p>
+      <p key="CL-93" className="max-w-[70ch]">{heldNote(["CL-93"], COMMITMENT)} A desktop installation from a signed kit needs a license before new work can start. Today Tierra issues evaluation licenses. Free licenses are planned.</p>
     ),
     claimShown("CL-94", PLANNED_LINE) && (
       <p key="CL-94" className="max-w-[70ch]">{heldNote(["CL-94"], PLANNED_LINE)} <Status kind={claimKind("CL-94", "planned")} /> A public download page, and a &quot;Get your free license&quot; request in the product; once your request is verified and approved, the license is issued and installed automatically.</p>

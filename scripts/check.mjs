@@ -154,20 +154,13 @@ for (const p of LEGAL_PAGES) if (!existsSync(join(dir, p))) report.push(`legal p
     if (hit) report.push(`${p}: compliance term "${hit[0]}" (no compliance claims on this page)`);
   }
 }
-// RAM (CL-54, S-24): once components/Measured.tsx holds the W8 figures, the individuals page, the FAQ and Editions and
-// deployment must state the same minimum and recommended RAM. While the marker shows, the marker check above applies.
+// CL-54: the tested guidance lives on Editions. The other two pages link there.
 {
-  const text = (p) => readFileSync(join(dir, p, "index.html"), "utf8").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-  const ind = text("solutions/individuals");
-  if (!ind.includes("[RAM: CONFIRM AT W8]")) {
-    const m = ind.match(/with (\d+) GB RAM minimum \((\d+) GB recommended\)/);
-    // Hidden (DEC-483 (12), OI-608): no RAM clause at all until the W8 figures exist.
-    if (!m && !/about 30 GB of free disk\s*\./.test(ind)) report.push("solutions/individuals: RAM line neither the W8 marker, the filled wording nor hidden (components/Measured.tsx)");
-    else if (m) {
-      const [, min, rec] = m;
-      if (!text("faq").includes(`${min} GB RAM minimum (${rec} GB recommended)`)) report.push(`faq: RAM differs from the W8 figure on /solutions/individuals/ (${min} GB minimum, ${rec} GB recommended)`);
-      if (!text("deployment").includes(`${min} GB RAM minimum; ${rec} GB recommended`)) report.push(`deployment: RAM differs from the W8 figure on /solutions/individuals/ (${min} GB minimum, ${rec} GB recommended)`);
-    }
+  const pageText = (route) => readFileSync(join(dir, route, "index.html"), "utf8").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  const guidance = "Give Docker Desktop at least 8 GB of memory. A PC with 16 GB of RAM is recommended.";
+  if (!pageText("deployment").includes(guidance)) report.push("deployment: missing approved Docker memory guidance");
+  for (const route of ["deployment", "faq", "solutions/individuals"]) {
+    if (/23H2|30 GB (?:of )?free disk|8 GB RAM minimum/i.test(pageText(route))) report.push(`${route}: unverified desktop requirements`);
   }
 }
 // Served files (allow-list): the Pages workflow uploads only this folder, and only these kinds of file may be in it.

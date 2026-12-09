@@ -3,13 +3,11 @@ import { Layout, Section, Title } from "../../components/Layout";
 import { Bullets, Status } from "../../components/Blocks";
 import { AI } from "../../components/AiWording";
 import { POSITION } from "../../components/Positioning";
-import { ramClause } from "../../components/Measured";
 import { LearnerLine, LearnerRoutes, ROUTES_SHOWN } from "../../components/Learning";
 
 // Wording is quoted from the claims register: CL-51, CL-52, CL-54, CL-55.
 // CL-52 age line: "You must be at least 18", matching the interim design-partner agreement §2 (DEC-462); recorded in
-// COUNSEL-LIST.md. CL-54 RAM: filled from the W8 measurement in components/Measured.tsx; until then the marker
-// "[RAM: CONFIRM AT W8]" shows and blocks a publish build.
+// COUNSEL-LIST.md. CL-54 requirements are maintained on Editions and deployment.
 export default function Individuals() {
   return (
     <Layout title="Individuals and small teams | AssuredForge" description="The desktop edition for individuals and small teams is being evaluated with invited design partners.">
@@ -23,9 +21,8 @@ export default function Individuals() {
         </p>
       </Section>
       <Section title="System requirements">
-        {/* CL-54 (RAM from the W8 measurement, components/Measured.tsx; DEC-447: 23H2) */}
         <p className="max-w-[70ch]">
-          The desktop edition runs on a Windows 11 version 23H2 or later (Home or Pro, 64-bit) PC with virtualization turned on (in the firmware, BIOS or UEFI), WSL 2 (Windows Subsystem for Linux 2), Docker Desktop and about 30 GB of free disk{ramClause()}. One Windows user per PC in this release. Windows 10 is not supported: it is out of Microsoft support, and Docker Desktop supports only Windows versions within Microsoft&apos;s servicing timeline. The free Windows 11 upgrade is named where the PC qualifies.
+          The desktop evaluation runs on one Windows 11 workstation. Check <Link href="/deployment/">Editions and deployment</Link> for the kit requirements.
         </p>
       </Section>
       {AI.available && (
@@ -42,7 +39,7 @@ export default function Individuals() {
         </Section>
       ) : null}
       <Section title="Cost">
-        <p className="max-w-[70ch]">Free during the program. Founding partners get founding pricing, at least 30 days&apos; notice before any fee, and never an automatic charge.</p>
+        <p className="max-w-[70ch]">There is no software license fee during the program.</p>
       </Section>
       <p className="mt-6"><Link href="/deployment/">Editions and deployment</Link>, <Link href="/design-partners/">Design partners</Link>, <Link href="/faq/">FAQ</Link></p>
     </Layout>

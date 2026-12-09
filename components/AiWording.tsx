@@ -24,7 +24,7 @@ export const AI = ON
       tag: "Design-partner evaluation",
       heroTitle: "Governed software delivery, where agents prepare and people decide.",
       heroLead:
-        "AssuredForge runs agent-assisted delivery under your rules: every requirement traced, the approvals the governance requires given by named people, and every action in an audit chain you can verify.",
+        "AssuredForge runs agent-assisted delivery under your rules: requirements linked to releases, the approvals the governance requires recorded under named accounts, and governed actions kept in tamper-evident audit records.",
       homeBlock:
         "Agent-assisted planning and delivery runs under human governance: people set the governance, give the approvals it requires and handle every exception, and agents never approve, accept risk or authorize a release. This is being validated.", // CL-40R, CL-46 (OI-474 WS-3, DEC-559)
       deliverTile:
@@ -65,7 +65,7 @@ export const AI = ON
       tag: "Software delivery governance platform",
       heroTitle: "Governed software delivery, where only people approve.",
       heroLead:
-        "AssuredForge governs software delivery under your rules: every requirement traced, every release approved and signed by a named person, every action in a tamper-evident audit chain.",
+        "AssuredForge governs software delivery under your rules: requirements linked to releases, release approvals signed and recorded under a named account, and governed actions kept in tamper-evident audit records.",
       homeBlock:
         "Agent-assisted planning and delivery is being validated for the desktop design-partner evaluation. It may recommend and prepare, and it never approves, accepts risk or authorizes a release.", // CL-40R, CL-46 (Being validated)
       deliverTile: "Agent-assisted planning and delivery is being validated for the desktop design-partner evaluation. It may recommend and prepare; people decide.", // CL-46

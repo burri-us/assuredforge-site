@@ -14,7 +14,7 @@ import { CheckIcon, GateIcon, ShieldCheckIcon, ThreadIcon } from "../components/
 
 // Proof strip: facts only, no logos, counts or certifications.
 const PROOF = [
-  "Release approvals signed by named people", // CL-05
+  "Signed release approvals under named accounts", // CL-05
   "Tamper-evident audit chain you can verify and export", // CL-06, CL-07 (explained in the Evidence tile)
   "Desktop edition runs on your own PC", // CL-53 (Being validated)
   AI.proof4, // WR-01: behind the AI switch. On: CL-47. Off: CL-16 (the off wording is DEC-439 O-4).
@@ -24,19 +24,19 @@ const PROOF = [
 const STEPS = [
   { ...AI.how[0], shot: "A Feature with its linked Requirement and Deliveries" }, // CL-03; AI branch CLAIM-UNVERIFIED
   { ...AI.how[1], shot: "A Release with its Deliveries and test results" }, // CL-36 (isolated integration)
-  { t: "You approve", d: "A named person with the required role approves, and the approval is signed and recorded.", shot: "The approval record with a signature" }, // CL-05
+  { t: "You approve", d: "The approval is made from an account with the required role, then signed and recorded under that named account.", shot: "The approval record with a signature" }, // DEC-957: approved account attribution
   {
     t: "You can show it",
-    d: "The push is recorded against the approved Release (a deployable package of one or more Features), and your records can be exported and verified offline. Deployment recording against the approved Release is coming next, starting with the hosted edition. The desktop edition doesn't record deployments today.",
+    d: "The push is recorded against the approved Release (a deployable package of one or more Features), and your records can be exported as a signed file. Deployment recording against the approved Release is coming next, starting with the hosted edition. The desktop edition doesn't record deployments today.",
     shot: "The Release record and the evidence export",
   }, // CL-07, CL-11
 ];
 
 // Today's tiles: shown until the pillar section (components/Brand.tsx PILLARS_ON) replaces them.
 const TILES = [
-  { title: "Govern", Icon: GateIcon, href: "/product/governance/", status: "Desktop evaluation", text: "The approvals the governance requires, signed by named people whose roles are granted for the whole Tenant (your organization's account), a Workspace or a Portfolio, and release governance enforced by the platform, not by convention." }, // CL-04, CL-05, CL-13; no "Gates" on the site (assessor, sweep item 1)
+  { title: "Govern", Icon: GateIcon, href: "/product/governance/", status: "Desktop evaluation", text: "The approvals the governance requires, recorded under named accounts whose roles are granted for the whole Tenant (your organization's account), a Workspace or a Portfolio, and release governance enforced by the platform, not by convention." }, // CL-04, CL-13; account attribution from DEC-957
   { title: "Trace", Icon: ThreadIcon, href: "/product/traceability/", status: "Desktop evaluation", text: "One connected record from requirement to Release, approval and push, and back." }, // CL-03
-  { title: "Evidence", Icon: ShieldCheckIcon, href: "/product/audit/", status: "Desktop evaluation", text: "Governed actions are recorded in a tamper-evident audit chain you can verify. Records can be removed through an approved erasure of your organization’s data." }, // CL-06, CL-07
+  { title: "Evidence", Icon: ShieldCheckIcon, href: "/product/audit/", status: "Desktop evaluation", text: "Governed actions are kept in tamper-evident audit records. You can check your organization's audit chain in the Portal. Records can be removed through an approved erasure of your organization’s data." }, // CL-06, CL-07
   { title: "Build", Icon: CheckIcon, href: "/product/ai-assisted-delivery/", status: AI.deliverStatus, text: AI.deliverTile }, // CL-19, CL-40R, CL-49 (on) / DEC-439 O-4 (hold)
 ];
 
@@ -144,8 +144,7 @@ export default function Home() {
       <Section title="Who approved what, and why?">
         {/* CL-03, CL-05, CL-06. The AI sentence follows the WS-01 switch. */}
         <p className="max-w-[70ch]">
-          AssuredForge records it: every requirement, approval and release is
-          traceable and attributable to a named person, whether you are on your own or in a team.
+          Requirements, approvals and releases are linked in one record you can trace. Every approval is recorded under a named account.
         </p>
       </Section>
 
@@ -189,7 +188,7 @@ export default function Home() {
         <p className="max-w-[70ch]">
           In the desktop edition your records are stored on your own PC, under your control.{" "}
           {AI.dataModelSentence}
-          AssuredForge connects only to the services you set up: {AI.available ? "the model provider of the key you entered and, if you add them, " : "if you add them, "}your own git remote (the online copy of your code repository that you choose to connect), connectors (integrations to outside systems such as Jira or Azure DevOps) and sign-in provider. Tierra receives your installation id (a code that identifies your AssuredForge installation; it does not contain your records) when you ask for a license, and prompts or project content only in what you choose to send us: a support bundle (a short set of details you choose to send us when you ask for help), or feedback with files you attach. This is being validated.
+          AssuredForge is designed to connect only to the services you set up: if you add them, a model service, your own git remote, connectors, sign-in provider and mail server. Tierra receives your installation id (a code that identifies your AssuredForge installation; it does not contain your records) when you ask for a license, and prompts or project content only in what you choose to send us: a support bundle (a short set of details you choose to send us when you ask for help), or feedback with files you attach. This is being validated.
         </p>
         <p><Link href="/deployment/">Editions and system requirements</Link></p>
       </Section>

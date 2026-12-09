@@ -45,7 +45,7 @@ export function LearnerRoutes() {
 export function Licenses() {
   const parts = [
     claimShown("CL-93", COMMITMENT) && (
-      <p key="CL-93" className="max-w-[70ch]">{heldNote(["CL-93"], COMMITMENT)} Every edition needs a license, free editions included. A free license is time-limited, bound to your installation or account and tied to a registered, verified contact.</p>
+      <p key="CL-93" className="max-w-[70ch]">{heldNote(["CL-93"], COMMITMENT)} A desktop installation from a signed kit needs a license before new work can start. Today Tierra issues evaluation licenses. Free licenses are planned.</p>
     ),
     claimShown("CL-94", PLANNED_LINE) && (
       <p key="CL-94" className="max-w-[70ch]">{heldNote(["CL-94"], PLANNED_LINE)} <Status kind={claimKind("CL-94", "planned")} /> A public download page, and a &quot;Get your free license&quot; request in the product; once your request is verified and approved, the license is issued and installed automatically.</p>

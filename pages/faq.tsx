@@ -16,11 +16,11 @@ const QA: { q: string; a: ReactNode }[] = [
   },
   {
     q: "Where does my data live?",
-    a: <>In the desktop edition your records are stored on your own PC, under your control. AssuredForge connects only to the services you set up: {AI.available ? "the model provider of the key you entered and, if you add them, " : "if you add them, "}your own git remote (the online copy of your code repository that you choose to connect), connectors (integrations to outside systems such as Jira or Azure DevOps) and sign-in provider. Tierra receives your installation id (a code that identifies your AssuredForge installation; it does not contain your records) when you ask for a license, and prompts or project content only in what you choose to send us: a support bundle (a short set of details you choose to send us when you ask for help), or feedback with files you attach. We delete a support bundle 90 days after the issue it was sent for is closed. This is being validated.{/* CL-53 (Being validated until W8 and its network check) */} See the <Link href="/trust/product-privacy/">product privacy notice</Link> (interim).</>,
+    a: <>In the desktop edition your records are stored on your own PC, under your control. AssuredForge is designed to connect only to the services you set up: if you add them, a model service, your own git remote, connectors, sign-in provider and mail server. Tierra receives your installation id (a code that identifies your AssuredForge installation; it does not contain your records) when you ask for a license, and prompts or project content only in what you choose to send us: a support bundle (a short set of details you choose to send us when you ask for help), or feedback with files you attach. We delete a support bundle 90 days after the issue it was sent for is closed. This is being validated.{/* CL-53 (Being validated until W8 and its network check) */} See the <Link href="/trust/product-privacy/">product privacy notice</Link> (interim).</>,
   },
   {
     q: "What do I need to run the desktop edition?",
-    a: <>Windows 11 version 23H2 or later (Home or Pro, 64-bit), virtualization turned on, WSL2 (Windows Subsystem for Linux 2), Docker Desktop, 8 GB RAM minimum (16 GB recommended) and 30 GB free disk. Windows 10 is not supported because Microsoft no longer supports it; if your PC qualifies, the upgrade to Windows 11 is free.{/* CL-54 (RAM: W8 marker, S-24; DEC-444) */} Details on <Link href="/deployment/">Editions and deployment</Link>.</>,
+    a: <>See the desktop kit requirements on <Link href="/deployment/">Editions and deployment</Link>.</>,
   },
   {
     q: "Does it run on a Mac?",
@@ -32,7 +32,7 @@ const QA: { q: string; a: ReactNode }[] = [
   },
   {
     q: "What does it cost?",
-    a: <>Free during the program. Founding partners get founding pricing, at least 30 days' notice before any fee, and never an automatic charge.{/* DEC-438: owner-approved pricing wording */} {AI.faqCost}{/* AI switch; CL-55 */}</>,
+    a: <>No software license fee during the program.{/* CL-23, DEC-271 D-4 */} {AI.faqCost}{/* AI switch; CL-55 */}</>,
   },
   ...(AI.faqModels ? [{ q: AI.faqModels, a: <>{AI.modelPath}{/* CL-48 (FAQ is a permitted page) */} Model execution is off until an administrator turns it on in Setup.</> }] : []),
   {

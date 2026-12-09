@@ -11,7 +11,7 @@ import { WORDING } from "./BrandNames";
 import type { StatusKind } from "./Blocks";
 
 const TODAY_DESCRIPTION =
-  "Governed software delivery with traceability, release approvals signed by named people and a tamper-evident audit chain. Desktop evaluation is by invitation; a hosted edition for organizations is planned.";
+  "Governed software delivery with traceability, signed release approvals under named accounts and a tamper-evident audit chain. Desktop evaluation is by invitation; a hosted edition for organizations is planned.";
 
 // Share image and its alt text (assessor finding 2026-11-25: today's carry CL-01 "Build anywhere ..."). The new image rests on
 // CL-74 and CL-76 and is copied into public/ under the same condition (scripts/held-assets.mjs).
@@ -41,7 +41,7 @@ export const PILLAR_GROUPS: { step: string; pillars: Pillar[] }[] = [
     { name: "Model independence", text: AI.available ? "Not tied to one model provider; each model source shows its own status." : null, label: "validated", row: "CL-84" },
   ] },
   { step: "Decide", pillars: [
-    { name: "Governance", text: "Named people make every governed decision, and every governed decision is recorded and verifiable.", label: "today", row: "CL-79" },
+    { name: "Governance", text: "Release approvals are signed and recorded under a named account, and AssuredForge keeps an audit record you can check for changes.", label: "today", row: "CL-79" },
     { name: "Cost governance", text: AI.available ? "Every run has a run budget and a monthly limit." : null, label: "validated", row: "CL-83" },
   ] },
   { step: "Record", pillars: [

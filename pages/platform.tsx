@@ -15,16 +15,16 @@ export default function Platform() {
         <p>Each release passes the readiness suite (one shared test suite) on the desktop edition and on the installation that runs our own internal pilot, before it reaches that pilot.</p>{/* CL-30 verbatim (revised, DEC-469); moved from the Regulated page, DEC-472 (2) */}
       </Section>
       <Section title="Human accountability">
-        <p>Only people approve: automation never does. Only a named person holding the required role, within its scope, can approve, and each approval records the person, the role assignment that authorized it and the reason. Roles are granted for the whole Tenant (your organization's account), a Workspace (a separate space inside it, for example for one client) or a Portfolio (a long-lived product line or initiative).</p>
+        <p>Only people approve: automation never does. Only an account that holds the required role, within its scope, can approve, and each signed Release approval records the account, the role assignment that authorized it and the reason. Roles are granted for the whole Tenant (your organization's account), a Workspace (a separate space inside it, for example for one client) or a Portfolio (a long-lived product line or initiative).</p>
       </Section>
       <Section title="Traceability and the Digital Thread">
         <p>The Digital Thread is one connected record from requirement to Release, approval and push, and back: Visions (business initiatives: the what and why), Requirements (statements of business need that must be satisfied and verified), Features, Releases, their Deliveries, UAT results, approvals and pushes in one connected record.</p>
       </Section>
       <Section title="Audit and evidence">
-        <p>Every governed action (an action the platform records because its rules govern it, such as an approval, a sign-off or a decision) is written to a tamper-evident audit chain (a record of every governed action, whose entries cannot be updated or deleted by any role except in an approved erasure of your organization’s data) that you can verify. A Tenant&apos;s records can be exported as a signed export that can be verified offline.</p>
+        <p>Governed actions are written to tamper-evident audit records. You can check your organization's audit chain in the Portal. Connector records are kept in a separate chain that the Portal does not check. They are included in your organization's export. AssuredForge does not edit or delete its entries, except in an approved erasure of your organization's data. A Tenant can be exported as a signed file.</p>
       </Section>
       <Section title="Sign-in">
-        <p>Local accounts with two-step verification that an organization can require for all its members. Sign-in with Microsoft Entra ID runs in Tierra&apos;s own internal pilot (an installation&apos;s own directory) and is planned for the hosted edition; sign-in from partner directories is planned. The desktop evaluation uses local accounts with two-step verification.</p>{/* CL-15 as revised (DEC-470 (9)); CL-12, CL-14 */}
+        <p>Local accounts can use two-step verification, and an organization can require it for its local accounts. The organization&apos;s requirement does not apply to accounts that sign in through a provider. Sign-in with Microsoft Entra ID runs in Tierra&apos;s own internal pilot (an installation&apos;s own directory) and is planned for the hosted edition; sign-in from partner directories is planned. The desktop evaluation uses local accounts with two-step verification.</p>{/* CL-15 as revised (DEC-470 (9)); CL-12, CL-14 */}
       </Section>
       <Section title="Works with your tools, optionally">
         {/* CL-16, CL-17, CL-18 verbatim (assessor, sweep item 8: one connector status from CL-17) */}

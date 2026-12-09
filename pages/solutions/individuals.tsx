@@ -22,7 +22,7 @@ export default function Individuals() {
       </Section>
       <Section title="System requirements">
         <p className="max-w-[70ch]">
-          The desktop evaluation runs on one Windows 11 workstation. Check <Link href="/deployment/">Editions and deployment</Link> for the kit requirements.
+          See the desktop kit requirements on <Link href="/deployment/">Editions and deployment</Link>.
         </p>
       </Section>
       {AI.available && (
@@ -39,7 +39,7 @@ export default function Individuals() {
         </Section>
       ) : null}
       <Section title="Cost">
-        <p className="max-w-[70ch]">There is no software license fee during the program.</p>
+        <p className="max-w-[70ch]">No software license fee during the program.{/* CL-23, DEC-271 D-4 */}</p>
       </Section>
       <p className="mt-6"><Link href="/deployment/">Editions and deployment</Link>, <Link href="/design-partners/">Design partners</Link>, <Link href="/faq/">FAQ</Link></p>
     </Layout>

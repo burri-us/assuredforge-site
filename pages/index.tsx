@@ -24,7 +24,7 @@ const PROOF = [
 const STEPS = [
   { ...AI.how[0], shot: "A Feature with its linked Requirement and Deliveries" }, // CL-03; AI branch CLAIM-UNVERIFIED
   { ...AI.how[1], shot: "A Release with its Deliveries and test results" }, // CL-36 (isolated integration)
-  { t: "You approve", d: "The approval is made from an account with the required role, then signed and recorded under that named account.", shot: "The approval record with a signature" }, // CL-05
+  { t: "You approve", d: "The approval is made from an account with the required role, then signed and recorded under that named account.", shot: "The approval record with a signature" }, // DEC-957: approved account attribution
   {
     t: "You can show it",
     d: "The push is recorded against the approved Release (a deployable package of one or more Features), and your records can be exported as a signed file. Deployment recording against the approved Release is coming next, starting with the hosted edition. The desktop edition doesn't record deployments today.",
@@ -34,7 +34,7 @@ const STEPS = [
 
 // Today's tiles: shown until the pillar section (components/Brand.tsx PILLARS_ON) replaces them.
 const TILES = [
-  { title: "Govern", Icon: GateIcon, href: "/product/governance/", status: "Desktop evaluation", text: "The approvals the governance requires, recorded under named accounts whose roles are granted for the whole Tenant (your organization's account), a Workspace or a Portfolio, and release governance enforced by the platform, not by convention." }, // CL-04, CL-05, CL-13; no "Gates" on the site (assessor, sweep item 1)
+  { title: "Govern", Icon: GateIcon, href: "/product/governance/", status: "Desktop evaluation", text: "The approvals the governance requires, recorded under named accounts whose roles are granted for the whole Tenant (your organization's account), a Workspace or a Portfolio, and release governance enforced by the platform, not by convention." }, // CL-04, CL-13; account attribution from DEC-957
   { title: "Trace", Icon: ThreadIcon, href: "/product/traceability/", status: "Desktop evaluation", text: "One connected record from requirement to Release, approval and push, and back." }, // CL-03
   { title: "Evidence", Icon: ShieldCheckIcon, href: "/product/audit/", status: "Desktop evaluation", text: "Governed actions are kept in tamper-evident audit records. You can check your organization's audit chain in the Portal. Records can be removed through an approved erasure of your organization’s data." }, // CL-06, CL-07
   { title: "Build", Icon: CheckIcon, href: "/product/ai-assisted-delivery/", status: AI.deliverStatus, text: AI.deliverTile }, // CL-19, CL-40R, CL-49 (on) / DEC-439 O-4 (hold)

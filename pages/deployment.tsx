@@ -5,7 +5,7 @@ import { AI } from "../components/AiWording";
 import { POSITION } from "../components/Positioning";
 import { Bullets, ShotSlot, Status } from "../components/Blocks";
 
-// DRAFT COPY. Desktop requirements come from DEC-430 (8) and DEC-432 (4), claims register CL-54 (DEC-439 P-4; RAM from W8). Edition status: CL-20 (desktop-only evaluation, DEC-439 P-6), CL-35.
+// Desktop requirements: CL-54, DEC-444 and DEC-954 (item 102). Edition status: CL-20 and CL-35.
 export default function Deployment() {
   return (
     <Layout title="Editions and deployment | AssuredForge" description="The desktop evaluation is by invitation. See the system requirements and installation overview. The hosted edition is planned.">
@@ -22,19 +22,17 @@ export default function Deployment() {
       </Section>
 
       <Section title="System requirements">
-        {/* CL-54 (RAM stays a W8 marker, S-24). */}
+        {/* CL-54: DEC-444 kit scope and DEC-954 Docker memory guidance. */}
         <Bullets items={[
-          "A 64-bit Windows 11 Home or Pro version supported by Microsoft and Docker Desktop.",
+          "64-bit Windows 11 Home or Pro.",
           "Virtualization turned on in the firmware (BIOS or UEFI).",
           "WSL2 (Windows Subsystem for Linux 2).",
-          "Docker Desktop, in a supported version: software from Docker, Inc. that runs the parts of AssuredForge on your Windows PC. You install it yourself; its own license terms apply.",
+          "Docker Desktop, which you install yourself to run AssuredForge on your Windows PC.",
           "Give Docker Desktop at least 8 GB of memory. A PC with 16 GB of RAM is recommended.",
         ]} />
-        <p>Confirm the supported Windows and Docker Desktop versions and available disk space with the evaluation program before installing.</p>
+        <p>Check <a href="https://docs.docker.com/desktop/setup/install/windows-install/">Docker Desktop&apos;s Windows requirements</a> and <a href="https://docs.docker.com/subscription-billing/desktop-license/">license terms</a> before installing.</p>
+        <p>The desktop kit requires Windows 11. Eligible Windows 10 PCs can <a href="https://support.microsoft.com/en-gb/windows/deployment/install-upgrade/upgrade-to-windows-11-faq">upgrade to Windows 11 for free</a>.{/* CL-54, DEC-444 */}</p>
         <p>Windows 11 now; a Mac version is planned.{/* CL-56 (DEC-444): planned, no date */}</p>
-        <p>
-          Docker Desktop has separate license terms. Check those terms before installing.
-        </p>
       </Section>
 
       <Section title="Install path, in outline">

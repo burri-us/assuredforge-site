@@ -13,8 +13,7 @@ export const LEARNER_LINE = "Students and individual learners can use AssuredFor
 const ROUTES: { row: string; text: string }[] = [
   { row: "CL-90", text: "Run AssuredForge in your own student cloud: one deployment into your own Azure for Students account. Any Azure usage comes from your own credit, which you control." },
   { row: "CL-91", text: "Campus editions hosted by universities." },
-  // CL-92 (Planned): An invite-only learner pilot for adults (18+) on the hosted edition.
-  // Keep hidden until the Hosted, assessor and counsel conditions in the claims register pass.
+  // CL-92 is held pending reconciliation with the approved learner AI decisions.
 ];
 
 // Home "Who it is for" and the Individuals page lead: the learner audience line (CL-89).

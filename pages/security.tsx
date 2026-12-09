@@ -15,7 +15,7 @@ export default function Security() {
           <li>Signed approvals and a tamper-evident audit chain you can check in the Portal. AssuredForge does not edit or delete its entries, except in an approved erasure of your organization's data. Connector records are kept in a separate chain that the Portal does not check.</li>
           <li>Roles are granted for the whole Tenant (your organization&apos;s account), a Workspace (a separate space inside it, for example for one client) or a Portfolio (a long-lived product line or initiative), and enforced by the platform.</li>{/* CL-13 */}
           <li>Local accounts can use two-step verification, and an organization can require it for its local accounts. The organization&apos;s requirement does not apply to accounts that sign in through a provider.</li>
-          <li>The database keeps each organization&apos;s working records apart.</li>
+          <li>The database keeps each organization&apos;s working records apart: row-level security is forced on the tables that hold them, and their keys include the Tenant.</li>{/* CL-33 (DEC-954, item 102) */}
           <li>Dependency and container image scanning (automatic checks of the third-party software AssuredForge is built with, and of its container images, for known security problems) on every change to the platform.</li>
         </ul>
       </Section>

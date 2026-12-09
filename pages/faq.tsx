@@ -20,7 +20,7 @@ const QA: { q: string; a: ReactNode }[] = [
   },
   {
     q: "What do I need to run the desktop edition?",
-    a: <>The evaluation requires Windows 11. See <Link href="/deployment/">Editions and deployment</Link> for the kit requirements.</>,
+    a: <>See the desktop kit requirements on <Link href="/deployment/">Editions and deployment</Link>.</>,
   },
   {
     q: "Does it run on a Mac?",
@@ -32,7 +32,7 @@ const QA: { q: string; a: ReactNode }[] = [
   },
   {
     q: "What does it cost?",
-    a: <>There is no software license fee during the program.{/* DEC-438: owner-approved pricing wording */} {AI.faqCost}{/* AI switch; CL-55 */}</>,
+    a: <>No software license fee during the program.{/* CL-23, DEC-271 D-4 */} {AI.faqCost}{/* AI switch; CL-55 */}</>,
   },
   ...(AI.faqModels ? [{ q: AI.faqModels, a: <>{AI.modelPath}{/* CL-48 (FAQ is a permitted page) */} Model execution is off until an administrator turns it on in Setup.</> }] : []),
   {

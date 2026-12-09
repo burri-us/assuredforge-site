@@ -154,7 +154,7 @@ for (const p of LEGAL_PAGES) if (!existsSync(join(dir, p))) report.push(`legal p
     if (hit) report.push(`${p}: compliance term "${hit[0]}" (no compliance claims on this page)`);
   }
 }
-// CL-54: the tested guidance lives on Editions. The other two pages link there.
+// CL-54: the approved guidance lives on Editions. The other two pages link there.
 {
   const pageText = (route) => readFileSync(join(dir, route, "index.html"), "utf8").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
   const guidance = "Give Docker Desktop at least 8 GB of memory. A PC with 16 GB of RAM is recommended.";
